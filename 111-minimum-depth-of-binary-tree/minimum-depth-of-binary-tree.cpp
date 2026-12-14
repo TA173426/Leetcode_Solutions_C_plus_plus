@@ -13,6 +13,7 @@ class Solution {
 public:
 
     void traverse(TreeNode* root,int & mini ,int x=0){
+            if((mini-1)<x)return;
             if(root==nullptr){
                 return;
             }
