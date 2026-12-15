@@ -12,29 +12,30 @@
 class Solution {
 public:
     vector<vector<int>> zigzagLevelOrder(TreeNode* root) {
-        if(!root)return {};
-        vector<vector<int>>ans;
-        stack<pair<TreeNode*,int>>st1;
-        stack<pair<TreeNode*,int>>st2;
-        st1.push({root,0});
-        while(!st1.empty()){
-            vector<int>a;
-            st2.swap(st1);
-            while(!st2.empty()){
-                TreeNode* temp = st2.top().first;
-                int index = st2.top().second+1;
-                st2.pop();
-                a.push_back(temp->val);
-                if(index%2==0){
-                    if(temp->right!=nullptr && temp->left!=nullptr){
-                        swap(temp->right,temp->left);
-                    }
-
+         if(!root)return {};
+        stack<TreeNode*> q1;
+        q1.push(root);
+        vector<vector<int>> ans;
+            int j =1;
+        while(!q1.empty()){
+            vector<int> vec;
+            int size = q1.size();
+            stack<TreeNode*>q2;
+            for(int i =0;i<size;i++){
+                TreeNode* temp = q1.top();
+                q1.pop();
+                if(j%2!=0){
+                    if(temp->left) q2.push(temp->left);
+                    if(temp->right) q2.push(temp->right);}
+                else {
+                    if(temp->right) q2.push(temp->right);
+                    if(temp->left) q2.push(temp->left);
                 }
-                if(temp->left)st1.push({temp->left,index});
-                if(temp->right)st1.push({temp->right,index});
+                vec.push_back(temp->val);
             }
-            ans.push_back(a);
+            j++;
+            q1=q2;
+        ans.push_back(vec);
         }
         return ans;
     }
