@@ -2,9 +2,8 @@ class Solution {
 public:
     int minDeletion(string s, int k) {
        vector<int>ans(26,0);
-       int count=0,result =0;
+       int result =0;
         for(auto a : s){
-            if(ans[a-'a']==0)count++;
             ans[a-'a']+=1;
             
         }
