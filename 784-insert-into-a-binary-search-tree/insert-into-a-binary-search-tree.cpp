@@ -11,21 +11,22 @@
  */
 class Solution {
 public:
-       void insertnode(TreeNode*root,TreeNode*parent,int val){
-            if(!root){
-                TreeNode* temp = new TreeNode(val);
-                if(val>parent->val)parent->right=temp;
-                else parent->left = temp;
-                return;
-            }
-            if(root->val>val)insertnode(root->left,root,val);
-            else insertnode(root->right,root,val);
 
+    TreeNode* insertNode(TreeNode* root,int val){
+        if(root==nullptr){
+            TreeNode* temp = new TreeNode(val);
+            return temp;
         }
+        if(root->val > val){
+          root->left = insertNode(root->left,val);
+        }
+          else root->right = insertNode(root->right,val);
+
+          return root;
+    }
+
     TreeNode* insertIntoBST(TreeNode* root, int val) {
-        if(!root){TreeNode* temp = new TreeNode(val);return temp;}
-        TreeNode* temp = root;
-        insertnode(temp,root,val);
+        root = insertNode(root,val);
         return root;
     }
 };
