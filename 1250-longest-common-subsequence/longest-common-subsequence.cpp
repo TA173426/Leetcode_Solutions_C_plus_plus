@@ -1,12 +1,11 @@
 class Solution {
 public:
-
+    // spaced optimized tabulation method
     int longestCommonSubsequence(string text1, string text2) {
-        int i = text1.size();
         int j = text2.size();
         vector<int>curr(j+1,0);
         vector<int>prev(j+1,0);
-        for(int n = 1;n<=i;n++){
+        for(int n = 1;n<=text1.size();n++){
             for(int m =1;m<=j;m++){
                 if(text1[n-1]==text2[m-1]){
                     curr[m]= 1 + prev[m-1];
